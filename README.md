@@ -1,7 +1,7 @@
 # AI Discord Bot
 
-A Discord bot powered by Claude (Anthropic API). Chat with it by mentioning it or
-replying to its messages, or use slash commands like `/ask`.
+A Discord bot powered by Google's **Gemini API** (free tier). Chat with it by
+mentioning it or replying to its messages, or use slash commands like `/ask`.
 
 ## Features
 
@@ -32,10 +32,15 @@ replying to its messages, or use slash commands like `/ask`.
    - Embed Links
 5. Open the generated URL to invite the bot to your server.
 
-## 2. Get an Anthropic API key
+## 2. Get a free Gemini API key
 
-Sign up / log in at https://console.anthropic.com/ and create an API key. This
-is your `ANTHROPIC_API_KEY`.
+1. Go to https://aistudio.google.com/apikey
+2. Sign in with a Google account and click **Create API key**.
+3. Copy the key — this is your `GEMINI_API_KEY`.
+
+Gemini has a genuinely free tier (not just trial credit), with rate limits
+(requests per minute/day) rather than a spending balance. For current limits
+see https://ai.google.dev/gemini-api/docs/rate-limits.
 
 ## 3. Install and configure
 
@@ -55,8 +60,8 @@ Edit `.env`:
 
 ```env
 DISCORD_TOKEN=your_discord_bot_token_here
-ANTHROPIC_API_KEY=your_anthropic_api_key_here
-MODEL_NAME=claude-sonnet-5
+GEMINI_API_KEY=your_gemini_api_key_here
+MODEL_NAME=gemini-2.5-flash
 MAX_HISTORY_TURNS=10
 MAX_TOKENS=1024
 COMMAND_PREFIX=!
@@ -85,13 +90,17 @@ caches them); mention/reply based chat works immediately.
   scoped per channel (not per user). For persistent memory or per-user
   threads, swap the `conversation_history` dict for a database (SQLite,
   Redis, etc.).
-- **Model** — change `MODEL_NAME` in `.env` to use a different Claude model.
+- **Model** — change `MODEL_NAME` in `.env` to use a different Gemini model
+  (e.g. `gemini-2.5-pro` for higher quality but lower free-tier limits).
 - **System prompt** — edit `DEFAULT_SYSTEM_PROMPT` in `bot.py`, or use
   `/persona` at runtime to change the bot's behavior per channel.
 - **Rate limiting** — `COOLDOWN_SECONDS` throttles how often a single user can
-  trigger a request; tune it based on your API rate limits and traffic.
-- **Costs** — every AI reply is an Anthropic API call and will incur usage
-  costs on your Anthropic account. Monitor usage in the Anthropic Console.
+  trigger a request; tune it based on Gemini's free-tier rate limits and your
+  server's traffic.
+- **Free tier limits** — Gemini's free tier caps requests per minute/day
+  rather than charging money. If the bot suddenly stops responding, you've
+  likely hit that rate limit — check
+  https://ai.google.dev/gemini-api/docs/rate-limits.
 
 ## Troubleshooting
 
